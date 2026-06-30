@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: openclaw-browser
-  namespace: taj-claw
   labels:
     app.kubernetes.io/name: openclaw-browser
 spec:
@@ -83,21 +82,3 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 512Mi
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: openclaw-browser
-  namespace: taj-claw
-  labels:
-    app.kubernetes.io/name: openclaw-browser
-spec:
-  type: ClusterIP
-  selector:
-    app.kubernetes.io/name: openclaw-browser
-  ports:
-    - name: http
-      protocol: TCP
-      port: 3000
-      targetPort: 3000
-

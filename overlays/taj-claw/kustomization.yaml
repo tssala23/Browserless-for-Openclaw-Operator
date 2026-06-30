@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: taj-claw
+resources:
+  - ../../base
+patches:
+  - path: browser-egress-proxy-label.patch.yaml
+    target:
+      kind: NetworkPolicy
+      name: openclaw-browser
+  - path: proxy-ingress-instance-labels.patch.yaml
+    target:
+      kind: NetworkPolicy
+      name: allow-to-instance-proxy
+  - path: proxy-egress-instance-label.patch.yaml
+    target:
+      kind: NetworkPolicy
+      name: allow-instance-proxy-to-browser

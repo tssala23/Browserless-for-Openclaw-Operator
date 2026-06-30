@@ -1,0 +1,3 @@
+- op: replace
+  path: /spec/podSelector/matchLabels/claw.sandbox.redhat.com~1instance
+  value: instance

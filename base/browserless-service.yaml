@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: openclaw-browser
+  labels:
+    app.kubernetes.io/name: openclaw-browser
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: openclaw-browser
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3000
+      targetPort: 3000

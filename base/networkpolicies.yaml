@@ -2,7 +2,6 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: openclaw-browser
-  namespace: taj-claw
 spec:
   podSelector:
     matchLabels:
@@ -21,7 +20,7 @@ spec:
         - podSelector:
             matchLabels:
               app: claw-proxy
-              claw.sandbox.redhat.com/instance: instance
+              claw.sandbox.redhat.com/instance: replace-with-claw-name
       ports:
         - protocol: TCP
           port: 8080
@@ -42,12 +41,11 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-to-instance-proxy
-  namespace: taj-claw
 spec:
   podSelector:
     matchLabels:
       app: claw-proxy
-      claw.sandbox.redhat.com/instance: instance
+      claw.sandbox.redhat.com/instance: replace-with-claw-name
   policyTypes:
     - Ingress
   ingress:
@@ -55,7 +53,7 @@ spec:
         - podSelector:
             matchLabels:
               app: claw
-              claw.sandbox.redhat.com/instance: instance
+              claw.sandbox.redhat.com/instance: replace-with-claw-name
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: openclaw-browser
@@ -67,12 +65,11 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-instance-proxy-to-browser
-  namespace: taj-claw
 spec:
   podSelector:
     matchLabels:
       app: claw-proxy
-      claw.sandbox.redhat.com/instance: instance
+      claw.sandbox.redhat.com/instance: replace-with-claw-name
   policyTypes:
     - Egress
   egress:
@@ -83,4 +80,3 @@ spec:
       ports:
         - protocol: TCP
           port: 3000
-
